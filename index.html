@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock paper scissors</title>
+</head>
+<body>
+    <script>
+        function getComputerChoice() {
+            let eleccion;
+            let num = Math.random();
+            if (num >= 0 && num <=0.3)
+                return eleccion ="rock";
+            else if (num >0.3 && num <= 0.6)
+                return eleccion ="paper";
+            else return eleccion ="scissors";
+        }
+
+        function getHumanChoice() {
+            let choice = prompt("Ingrese su eleccion: ");
+            let minus = choice.trim().toLowerCase();
+            return minus;
+        }
+        
+        scoreh = 0;
+        scorec = 0;
+
+        function playRound(eleccion, minus) {
+            if (eleccion == "rock" && minus == "paper") {
+                scoreh++;
+                return console.log("Has ganado!"); }
+            else if (eleccion == "paper" && minus == "scissors") {
+                scoreh++;
+                return console.log("Has ganado!"); }
+            else if (eleccion == "scissors" && minus == "rock") {
+                scoreh++;
+                return console.log("Has ganado!"); }
+            else if (eleccion == minus)
+                return console.log("Han empatado!");
+            else {
+                scorec++;
+                return console.log("Has perdido!"); }
+        }
+        
+       choiceh = getHumanChoice();
+       choicec = getComputerChoice();
+       playRound(choicec,choiceh);
+       console.log("Puntaje Maquina: " + scorec);
+       console.log("Tu puntaje: " + scoreh);
+    </script>
+</body>
+</html>
